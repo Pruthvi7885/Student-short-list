@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .hero-section {
+        background: radial-gradient(circle at top right, #fff5f5, #ffffff);
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+    }
+    .glass-nav-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 24px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .glass-nav-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(230, 57, 70, 0.1);
+        background: rgba(255, 255, 255, 0.9);
+    }
+    .btn-creative {
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    .floating-ann {
+        animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <span class="badge bg-danger-soft text-danger mb-3 px-3 py-2 rounded-pill fw-bold">ADMISSIONS 2026 OPEN</span>
+                <h1 class="display-3 fw-bold mb-4">Empowering Merit with <span class="text-danger">Deep AI</span></h1>
+                <p class="lead text-muted mb-5">Welcome to LPU's advanced Admission Portal. Our 4-8-4-1 Deep Neural Network analyzes your academic signals to unlock tailored scholarship tiers.</p>
+                <div class="d-flex gap-3">
+                    <a href="/register" class="btn btn-danger btn-creative btn-lg shadow-lg">Begin Registration</a>
+                    <a href="/student-login" class="btn btn-outline-dark btn-creative btn-lg">Student Portal</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center floating-ann">
+                <div class="glass-nav-card p-5 shadow-sm text-start mx-auto" style="max-width: 450px;">
+                    <h5 class="fw-bold mb-4"><i class="fas fa-shield-alt text-danger me-2"></i> Administrative Access</h5>
+                    <p class="small text-muted mb-4">If you are a member of the Admission Cell, please use the secure gateway below.</p>
+                    <a href="/admin-login" class="btn btn-dark w-100 btn-creative">Admin Secure Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

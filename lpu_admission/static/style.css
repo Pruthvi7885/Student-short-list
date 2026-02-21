@@ -1,0 +1,62 @@
+/* LPU Admission Portal - Main Stylesheet */
+:root {
+    --lpu-red: #d9534f;
+    --lpu-dark: #212529;
+    --glass: rgba(255, 255, 255, 0.95);
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+.bg-lpu { background-color: var(--lpu-red) !important; }
+
+/* AI Probability Meter */
+.ai-meter {
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.ai-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    transition: width 1s ease-in-out;
+}
+
+.btn-lpu {
+    background-color: var(--lpu-red);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-lpu:hover {
+    background-color: #c9302c;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Branch Recommendation Box */
+.recommendation-box {
+    border-left: 5px solid #ffc107;
+    background: #fff9e6;
+    padding: 15px;
+    border-radius: 5px;
+}

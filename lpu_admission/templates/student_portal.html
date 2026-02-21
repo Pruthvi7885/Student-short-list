@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .portal-bg { background: #fcfcfc; min-height: 100vh; padding-top: 40px; }
+    .card-stat {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .scholarship-gradient {
+        background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%);
+        color: white;
+    }
+    .timeline-item {
+        border-left: 2px dashed #eee;
+        padding-left: 25px;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        width: 12px; height: 12px;
+        background: #e63946;
+        border-radius: 50%;
+        position: absolute; left: -7px; top: 5px;
+    }
+</style>
+
+<div class="portal-bg">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <h4 class="text-muted mb-1">Hello,</h4>
+                <h1 class="fw-bold">{{ s.name }} <span class="badge bg-success-soft text-success fs-6 rounded-pill ms-2">Active</span></h1>
+            </div>
+            <div class="text-end">
+                <small class="text-muted d-block">Student ID</small>
+                <span class="fw-bold text-danger">{{ s.unique_id }}</span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card card-stat scholarship-gradient p-4 mb-4">
+                    <h6 class="text-white-50 fw-bold">APPROVED SCHOLARSHIP</h6>
+                    <h1 class="display-4 fw-bold mb-0">{{ scholarship }}%</h1>
+                    <p class="small mb-4 text-white-50">Based on merit signal analysis</p>
+                    <div class="progress bg-white-20" style="height: 8px;">
+                
+                    </div>
+                </div>
+
+                <div class="card card-stat p-4">
+                    <h6 class="text-muted fw-bold mb-3">MY PROFILE</h6>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-graduation-cap me-3 text-danger"></i>
+                        <span>{{ s.major_branch }}</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-envelope me-3 text-muted"></i>
+                        <span class="small">{{ s.email }}</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-phone me-3 text-muted"></i>
+                        <span class="small">{{ s.mobile }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card card-stat p-4 mb-4">
+                    <h6 class="text-muted fw-bold mb-4">ADMISSION JOURNEY</h6>
+                    <div class="timeline-item mb-4">
+                        <p class="fw-bold mb-0">Registration Completed</p>
+                        <small class="text-muted">Verified by Deep ANN v1.0</small>
+                    </div>
+                    <div class="timeline-item mb-4">
+                        <p class="fw-bold mb-0">Document Verification</p>
+                        <small class="text-success">Verified & Approved</small>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="fw-bold mb-0 text-muted">Fee Payment & Enrollment</p>
+                        <small class="text-muted">Pending Entrance Results</small>
+                    </div>
+                </div>
+
+                <div class="card card-stat p-4 bg-dark text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-danger fw-bold">UPCOMING ENTRANCE</h6>
+                            <h4 class="mb-0">LPU NEST 2026</h4>
+                            <p class="small text-white-50 mt-1">Date: Feb 28 | Online Proctored</p>
+                        </div>
+                        <button class="btn btn-danger btn-creative">Download Hall Ticket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

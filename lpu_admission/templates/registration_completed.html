@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-5 text-center">
+    <div class="col-md-6">
+        <div class="card shadow p-5 border-0">
+            <i class="fas fa-check-circle text-success mb-4" style="font-size: 4rem;"></i>
+            <h2 class="fw-bold">Registration Completed!</h2>
+            <p class="text-muted">Your details have been submitted successfully.</p>
+            <div class="alert alert-light border">
+                Your **Unique Admission ID** has been sent to your registered **Email and Mobile**. 
+                Please check your inbox to proceed.
+            </div>
+            <div class="mt-4">
+                <a href="/" class="btn btn-danger px-4">Return to Home</a>
+                <a href="/student-login" class="btn btn-outline-dark px-4">Student Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

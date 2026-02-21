@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg p-4 glass-card border-0">
+            <h2 class="text-danger fw-bold text-center mb-4">LPU AI Registration Portal</h2>
+            
+            {% if error %}
+            <div class="alert alert-warning border-start border-4 border-warning shadow-sm">
+                <h6 class="fw-bold">Course Eligibility Update</h6>
+                <p class="small mb-0">Based on our Deep ANN analysis, you are better suited for: 
+                    {% for r in recommendations %}<span class="badge bg-danger ms-1">{{ r }}</span>{% endfor %}
+                </p>
+            </div>
+            {% endif %}
+
+            <form action="/register" method="POST" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label">Full Name</label><input type="text" name="name" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label">Mobile Number</label><input type="text" name="mobile" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label">10th Standard %</label><input type="number" step="0.01" name="marks_10" class="form-control" required></div>
+
+                    <h6 class="mt-4 text-muted border-bottom pb-2">Parent Details</h6>
+                    <div class="col-md-6"><label class="form-label">Father's Name</label><input type="text" name="father_name" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label">Father's Occupation</label><input type="text" name="father_occ" class="form-control" required></div>
+                    <div class="col-md-12"><label class="form-label">Mother's Occupation</label><input type="text" name="mother_occ" class="form-control" required></div>
+                    
+                    <h6 class="mt-4 text-muted border-bottom pb-2">12th Marks (AI Signals)</h6>
+                    <div class="col-md-3"><label class="form-label">Total %</label><input type="number" step="0.01" name="prev_pct" class="form-control" required></div>
+                    <div class="col-md-3"><label class="form-label">Math</label><input type="number" name="mat" class="form-control" required></div>
+                    <div class="col-md-3"><label class="form-label">Physics</label><input type="number" name="phy" class="form-control" required></div>
+                    <div class="col-md-3"><label class="form-label">Chemistry</label><input type="number" name="che" class="form-control" required></div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Target B.Tech Branch</label>
+                        <select name="major_branch" id="branch" class="form-select" onchange="updateSub()">
+                            <option value="CSE">Computer Science (CSE)</option>
+                            <option value="ECE">Electronics (ECE)</option>
+                            <option value="ME">Mechanical (ME)</option>
+                            <option value="Civil">Civil Engineering</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6"><label class="form-label">Specialization</label><select name="sub_branch" id="sub" class="form-select"></select></div>
+                    <div class="col-12"><label class="form-label">Passport Photo</label><input type="file" name="photo" class="form-control" required></div>
+                </div>
+                <button type="submit" class="btn btn-danger w-100 mt-4 py-2 fw-bold">Calculate Scholarship & Apply</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateSub() {
+    const b = document.getElementById('branch').value;
+    const s = document.getElementById('sub');
+    const subs = {
+        'CSE':['AI & ML', 'Data Science', 'Cyber Security'],
+        'ECE':['IoT', 'VLSI Design', 'Robotics'],
+        'ME':['EV Tech', 'Smart Manufacturing'],
+        'Civil':['Smart Cities', 'Structural Engineering']
+    };
+    s.innerHTML = subs[b].map(x => `<option value="${x}">${x}</option>`).join('');
+}
+updateSub();
+</script>
+{% endblock %}

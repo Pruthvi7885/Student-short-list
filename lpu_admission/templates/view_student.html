@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg overflow-hidden border-0">
+            <div class="bg-danger p-4 text-center">
+                <img src="{{ url_for('static', filename='uploads/' + s.photo) }}" class="rounded-circle border border-4 border-white shadow" width="150" height="150" style="object-fit: cover;">
+                <h3 class="text-white mt-3 fw-bold">{{ s.name }}</h3>
+                <p class="text-white small mb-0">{{ s.email }} | {{ s.mobile }}</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-muted fw-bold">Parent Details</h6>
+                        <p><strong>Father:</strong> {{ s.father_name }}</p>
+                        <p><strong>Father Occupation:</strong> {{ s.father_occ }}</p>
+                        <p><strong>Mother Occupation:</strong> {{ s.mother_occ }}</p>
+                    </div>
+                    <div class="col-md-6 border-start ps-4">
+                        <h6 class="text-muted fw-bold">Academic Merit</h6>
+                        <p><strong>Course:</strong> {{ s.major_branch }}</p>
+                        <p><strong>12th Marks:</strong> {{ s.prev_pct }}%</p>
+                        <p><strong>10th Marks:</strong> {{ s.marks_10 }}%</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="alert alert-success">
+                    <h6 class="fw-bold">Deep ANN AI Prediction</h6><p class="mb-0 small">Hidden layer processing suggests a high correlation between technical marks (Math/Phy) and B.Tech success.</p>
+                </div>
+                <a href="/admin-dashboard" class="btn btn-dark w-100">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

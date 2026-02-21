@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    :root {
+        --lpu-red: #e63946;
+        --glass: rgba(255, 255, 255, 0.8);
+    }
+    body { background: #f8f9fa; font-family: 'Inter', sans-serif; }
+    
+    .sidebar {
+        background: #1a1a1a;
+        min-height: 100vh;
+        color: white;
+        padding: 20px;
+    }
+    .main-content { padding: 30px; }
+    
+    /* Creative Card Styles */
+    .stat-card {
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+    }
+    .stat-card:hover { transform: translateY(-5px); }
+    
+    .ai-badge {
+        background: linear-gradient(45deg, #e63946, #f1faee);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    /* Modern Table */
+    .table-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+    .table thead { background: #fdfdfd; }
+    .table th { border: none; color: #888; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; }
+    
+    .search-pill {
+        border-radius: 50px;
+        padding: 10px 25px;
+        border: 1px solid #eee;
+        background: white;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar d-none d-md-block">
+            <h4 class="fw-bold mb-5 text-danger">LPU <span class="text-white">AI</span></h4>
+            <nav class="nav flex-column">
+                <a class="nav-link text-white mb-2 active" href="#"><i class="fas fa-th-large me-2"></i> Dashboard</a>
+                <a class="nav-link text-muted mb-2" href="#"><i class="fas fa-users me-2"></i> Candidates</a>
+                <a class="nav-link text-muted mb-2" href="#"><i class="fas fa-chart-line me-2"></i> ANN Metrics</a>
+                <hr class="text-muted">
+                <a class="nav-link text-danger" href="/logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+            </nav>
+        </div>
+
+        <div class="col-md-10 main-content">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="fw-bold m-0">Merit Overview</h2>
+                    <p class="text-muted">Analyzing student signals via Deep ANN 4-8-4-1</p>
+                </div>
+                <form action="/admin-dashboard" method="GET" class="d-flex align-items-center">
+                    <input type="text" name="search" class="search-pill me-2 shadow-sm" placeholder="Find a student...">
+                    <button type="submit" class="btn btn-danger rounded-circle p-2 shadow">
+                        <i class="fas fa-search px-1"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="stat-card p-4">
+                        <small class="text-muted">Total Applicants</small>
+                        <h3 class="fw-bold">{{ students|length }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card p-4">
+                        <small class="text-muted">Activated Portals</small>
+                        <h3 class="fw-bold text-success">{{ students|selectattr('is_notified', 'equalto', true)|list|length }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card p-4">
+                        <small class="text-muted">AI Processing Status</small>
+                        <h3 class="fw-bold text-danger">Live</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table align-middle mb-0 px-4">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Candidate</th>
+                            <th>Branch</th>
+                            <th>AI Merit Probability</th>
+                            <th>Login Status</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr>
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar me-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width:45px; height:45px;">
+                                        <span class="fw-bold text-danger">{{ s.name[0] }}</span>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ s.name }}</div>
+                                        <small class="text-muted">{{ s.email }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-light text-dark rounded-pill px-3">{{ s.major_branch }}</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="me-2 fw-bold small">88%</span>
+                                    <div class="progress w-50" style="height: 6px;">
+                                        <div class="progress-bar bg-danger rounded-pill" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if s.is_notified %}
+                                <span class="text-success small fw-bold"><i class="fas fa-check-circle"></i> Active</span>
+                                {% else %}
+                                <span class="text-muted small fw-bold"><i class="fas fa-clock"></i> Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="/view-student/{{ s.id }}" class="btn btn-sm btn-light border rounded-pill px-3 me-1">View</a>
+                                {% if not s.is_notified %}
+                                <a href="/allocate-seat/{{ s.id }}/{{ loop.index }}" class="btn btn-sm btn-danger rounded-pill px-3">Activate ID</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
